@@ -124,9 +124,44 @@
 const SB_URL = "https://qdouczcurvutcmtqccrw.supabase.co";
 const SB_KEY = "sb_publishable_6C9o-k_2hBsP5_cHNVmrrA_6FCWsD36";
 const SBH = {apikey:SB_KEY, Authorization:"Bearer "+SB_KEY};
-// footage-sync Cloud Run service: adds new clips from Drive _store-intake-almost-ready.
-// The key only unlocks that harmless, idempotent sync (used marks are never touched).
-const SYNC_URL = "https://footage-sync-456vxk3isq-uc.a.run.app/sync?key=gzOywnMmuazjFl_k";
+// No server (11/26): the page reads Drive itself with a browser API key, restricted
+// to vallilee.github.io + Drive API only. The intake folder is link-shared (Viewer).
+const DRIVE_KEY = "AIzaSyCfbSdlG9HVm_Gt0JVN4hoApD082FwEKtU";
+const INTAKE_ROOT = "1A4eHclaKIkL0_UksBrhQisYxgViPJCOg";   // _store-intake-almost-ready
+const DAPI = "https://www.googleapis.com/drive/v3/files";
+
+async function driveList(folderId){
+  const out = []; let page = "";
+  do{
+    const q = encodeURIComponent("'"+folderId+"' in parents and trashed=false");
+    const r = await fetch(DAPI+"?q="+q+"&pageSize=1000&supportsAllDrives=true&includeItemsFromAllDrives=true"
+      +"&fields=nextPageToken,files(id,name,mimeType,size,createdTime)&key="+DRIVE_KEY+(page?"&pageToken="+page:""));
+    const j = await r.json();
+    if(!r.ok) throw new Error((j.error&&j.error.message) || ("HTTP "+r.status));
+    out.push(...(j.files||[])); page = j.nextPageToken || "";
+  }while(page);
+  return out;
+}
+const isFolder = f => f.mimeType === "application/vnd.google-apps.folder";
+const isVideo = f => /^video\//.test(f.mimeType) || /\.(mov|mp4|m4v)$/i.test(f.name);
+
+// every video under the intake root; product = top-level subfolder name
+async function walkIntake(){
+  const rows = [], now = new Date().toISOString();
+  const add = (f, product, folderId) => rows.push({clip_id:f.id, product, folder_id:folderId, name:f.name,
+    bytes:Number(f.size)||0, created_at:f.createdTime||now, synced_at:now});
+  async function walk(folderId, product, topId){
+    for(const f of await driveList(folderId)){
+      if(isFolder(f)) await walk(f.id, product, topId);
+      else if(isVideo(f)) add(f, product, topId);
+    }
+  }
+  for(const f of await driveList(INTAKE_ROOT)){
+    if(isFolder(f)) await walk(f.id, f.name, f.id);
+    else if(isVideo(f)) add(f, "_unsorted", INTAKE_ROOT);
+  }
+  return rows;
+}
 
 const dlUrl = id => "https://drive.google.com/uc?export=download&id=" + id;
 const previewUrl = id => "https://drive.google.com/file/d/" + id + "/view";
@@ -159,23 +194,29 @@ async function syncDrive(){
   const b=document.getElementById("syncnow"); if(b){b.disabled=true; b.textContent="Syncing…";}
   toast("Checking Drive for new folders & clips…");
   try{
-    const r = await fetch(SYNC_URL, {method:"POST"});
-    const j = await r.json();
-    if(!r.ok || !j.ok) throw new Error(j.error || ("HTTP "+r.status));
-    const names = Object.keys(j.added_by_product||{});
-    toast(j.added ? ("Added "+j.added+" new clip"+(j.added>1?"s":"")+(names.length?" · "+names.slice(0,3).join(", ")+(names.length>3?"…":""):""))
-                  : "Up to date — no new clips");
+    const rows = await walkIntake();
+    const have = new Set(clips.map(c=>c.clip_id));
+    const fresh = rows.filter(r=>!have.has(r.clip_id));
+    for(let i=0;i<fresh.length;i+=500){       // insert only; existing rows (and ✓ Used) untouched
+      const r = await fetch(SB_URL+"/rest/v1/footage_clips?on_conflict=clip_id",
+        {method:"POST", headers:{...SBH,"Content-Type":"application/json","Prefer":"resolution=ignore-duplicates,return=minimal"},
+         body: JSON.stringify(fresh.slice(i,i+500))});
+      if(!r.ok) throw new Error("save HTTP "+r.status);
+    }
+    const names=[...new Set(fresh.map(r=>r.product))];
+    toast(fresh.length ? ("Added "+fresh.length+" new clip"+(fresh.length>1?"s":"")+(names.length?" · "+names.slice(0,3).join(", ")+(names.length>3?"…":""):""))
+                       : "Up to date — no new clips");
     await loadClips();
-  }catch(e){ toast("Sync failed — try again"); }
+  }catch(e){ toast("Sync failed: "+(e.message||"try again")); }
   if(b){b.disabled=false; b.textContent="⇣ Sync Drive";}
 }
 
 // ---- 📲 Save to Photos -------------------------------------------------------
 // iPhone browsers put plain downloads in the Files app, which TikTok Studio can't
-// see. Instead: stream the clip through footage-sync (Drive links have no CORS),
+// see. Instead: fetch the clip from the Drive API (CORS-enabled, link-shared files),
 // then hand it to the share sheet → "Save Video" → camera roll. iOS only opens the
 // share sheet straight from a tap, so it's two taps: 1) download, 2) save.
-const FILE_URL = id => SYNC_URL.replace("/sync?", "/file/"+encodeURIComponent(id)+"?");
+const FILE_URL = id => DAPI+"/"+encodeURIComponent(id)+"?alt=media&supportsAllDrives=true&key="+DRIVE_KEY;
 const saving = {};   // clip_id -> {state:"loading"|"ready", pct, file}
 
 function saveLabel(id){
@@ -203,7 +244,8 @@ async function saveToPhotos(id){
   try{
     const r = await fetch(FILE_URL(id));
     if(!r.ok) throw new Error("HTTP "+r.status);
-    const total = Number(r.headers.get("X-File-Bytes")) || Number(c.bytes) || 0;
+    if(!r.body){ throw new Error("no stream"); }
+    const total = Number(c.bytes) || Number(r.headers.get("Content-Length")) || 0;
     const reader = r.body.getReader(), parts = []; let got = 0;
     for(;;){
       const {done, value} = await reader.read();
@@ -218,7 +260,7 @@ async function saveToPhotos(id){
     toast("Ready — tap 📲 again, then Save Video");
   }catch(e){
     delete saving[id]; paintSave(id);
-    toast("Couldn't load the clip — try again");
+    toast(/HTTP 40[34]/.test(e.message||"") ? "Drive says no access: is the intake folder link-shared?" : "Couldn't load the clip — try again");
   }
 }
 
