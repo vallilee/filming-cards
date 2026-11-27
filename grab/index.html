@@ -73,6 +73,8 @@
     background:var(--raise); border:1px solid var(--line); border-radius:8px; padding:.3rem .45rem;
     min-width:2.1rem; text-align:center; flex:0 0 auto}
   .cmeta{min-width:0; flex:1}
+  .thumb{flex:none; width:72px; height:128px; border-radius:8px; overflow:hidden; background:var(--line); display:block}
+  .thumb img{width:100%; height:100%; object-fit:cover; display:block}
   .cname{font-family:ui-monospace,Consolas,monospace; font-weight:600; font-size:.88rem;
     word-break:break-all; line-height:1.25}
   .ctags{display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.25rem; font-size:.72rem;
@@ -164,6 +166,7 @@ async function walkIntake(){
 }
 
 const dlUrl = id => "https://drive.google.com/uc?export=download&id=" + id;
+const thumbUrl = id => "https://drive.google.com/thumbnail?id=" + encodeURIComponent(id) + "&sz=w240";
 const previewUrl = id => "https://drive.google.com/file/d/" + id + "/view";
 const folderUrl = id => "https://drive.google.com/drive/folders/" + id;
 const esc = s => (s||"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -347,6 +350,7 @@ function render(){
   app.innerHTML='<div class="list">'+shown.map((c,i)=>{
     return '<div class="card'+(c.used?' used':'')+'">'
       +'<div class="ctop"><span class="idx">'+String(i+1).padStart(2,"0")+'</span>'
+      +'<a class="thumb" href="'+previewUrl(c.clip_id)+'" target="_blank" rel="noopener"><img loading="lazy" alt="" src="'+thumbUrl(c.clip_id)+'" onerror="this.parentNode.style.visibility=&quot;hidden&quot;"></a>'
       +'<div class="cmeta"><div class="cname">'+esc(c.name)+'</div>'
       +'<div class="ctags"><span>'+mb(c.bytes)+'</span></div></div>'
       +(c.used?'<span class="badge">✓ Used</span>':'')+'</div>'
