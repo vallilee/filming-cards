@@ -1,9 +1,167 @@
 {
  "schema_version": 2,
- "built_at": "2026-11-20T14:40:59+00:00",
+ "built_at": "2026-12-20T00:35:05+00:00",
  "page_url": "https://vallilee.github.io/filming-cards/kalo-scout.html",
  "filters": "Victor's filter: Kalodata ranking for yesterday, top 100 by revenue · growth 30%+ · price $30+ · commission 10%+ · video sales > 0 · 30-day trend still climbing",
  "runs": [
+  {
+   "run_date": "2026-12-19",
+   "ran_at": "2026-12-20T00:34:58+00:00",
+   "still_climbing": 5,
+   "total_picks": 10,
+   "products": [
+    {
+     "rank": 1,
+     "name": "【Christmas Gift】New Upgraded Propane Torch One-Touch Max Flame Boost, Stronger Firepower & Better Control for Grilling, Fire Starting and Outdoor Tasks(Propane Tank Not Included)",
+     "tiktok_shop_url": "https://shop.tiktok.com/us/pdp/1732465285544972709",
+     "tiktok_product_id": "1732465285544972709",
+     "model_numbers": [],
+     "growth_pct": 47.0,
+     "revenue_usd": 47921,
+     "revenue_period": "yday rev",
+     "stats_text": "$52.43 price 10% comm 344 creators 914 sold yesterday Kalo page 6",
+     "badges": [
+      "▲ still climbing"
+     ],
+     "store_matches": []
+    },
+    {
+     "rank": 2,
+     "name": "Nekteck Eye Massager with Heat & Bluetooth Music, Comfort Eye Mask for Relaxation, 5 Massage Modes, 15 mins Auto-Off, Ideal Gift for Men & Women,Christmas 's Day Present",
+     "tiktok_shop_url": "https://shop.tiktok.com/us/pdp/1729648953736466861",
+     "tiktok_product_id": "1729648953736466861",
+     "model_numbers": [],
+     "growth_pct": 98.0,
+     "revenue_usd": 73894,
+     "revenue_period": "yday rev",
+     "stats_text": "$47.49 price 10% comm 490 creators 1,556 sold yesterday Kalo page 3",
+     "badges": [
+      "▲ still climbing"
+     ],
+     "store_matches": []
+    },
+    {
+     "rank": 3,
+     "name": "Nekteck Shiatsu Foot Massager with Heat, HSA/FSA Eligible Electric Foot Massage Machine, Deep Kneading & Air Compression Therapy, Relaxing Foot Massager for Daily Foot Comfort and Wellness",
+     "tiktok_shop_url": "https://shop.tiktok.com/us/pdp/1729398961287238061",
+     "tiktok_product_id": "1729398961287238061",
+     "model_numbers": [],
+     "growth_pct": 102.0,
+     "revenue_usd": 53598,
+     "revenue_period": "yday rev",
+     "stats_text": "$51.29 price 15% comm 513 creators 1,045 sold yesterday Kalo page 5",
+     "badges": [
+      "▲ still climbing"
+     ],
+     "store_matches": []
+    },
+    {
+     "rank": 4,
+     "name": "Kitchen in the box 2LB Automatic Bread Maker, 12-in-1 Bread Machine with Gluten-Free Setting & Auto Fruit Nut Dispenser",
+     "tiktok_shop_url": "https://shop.tiktok.com/us/pdp/1729637843976163883",
+     "tiktok_product_id": "1729637843976163883",
+     "model_numbers": [],
+     "growth_pct": 33.0,
+     "revenue_usd": 41944,
+     "revenue_period": "yday rev",
+     "stats_text": "$66.79 price 10% comm 1,098 creators 628 sold yesterday Kalo page 8",
+     "badges": [
+      "▲ still climbing"
+     ],
+     "store_matches": []
+    },
+    {
+     "rank": 5,
+     "name": "[medicube] Affordable Glow in a WEEK Set | Includes 8 NEW TOP-SELLING products | Achieve Glass Glow Skin IN 7 DAYS with Korean Skincare",
+     "tiktok_shop_url": "https://shop.tiktok.com/us/pdp/1731333050791203051",
+     "tiktok_product_id": "1731333050791203051",
+     "model_numbers": [],
+     "growth_pct": 114.0,
+     "revenue_usd": 86334,
+     "revenue_period": "yday rev",
+     "stats_text": "$77.99 price 15% comm 4,542 creators 1,107 sold yesterday Kalo page 2",
+     "badges": [
+      "▲ still climbing"
+     ],
+     "store_matches": []
+    },
+    {
+     "rank": 6,
+     "name": "SMOOCHE Color Changing Liquid Foundation for Fair to Light Skin Tones, SPF 15 | Lightweight Hydrating Face Makeup",
+     "tiktok_shop_url": "https://shop.tiktok.com/us/pdp/1732269201353445509",
+     "tiktok_product_id": "1732269201353445509",
+     "model_numbers": [],
+     "growth_pct": 65.0,
+     "revenue_usd": 37475,
+     "revenue_period": "yday rev",
+     "stats_text": "$39.20 price 20% comm ? creators 956 sold yesterday Kalo page 10",
+     "badges": [
+      "unknown"
+     ],
+     "store_matches": []
+    },
+    {
+     "rank": 7,
+     "name": "Ulike Air 10 IPL Hair Removal Device, 65°F Ice-Cooling Contact Nearly Painless, Dual Lights, 26J SHR Mode, Compact At-Home Hair Remover for Face, Chin, Bikini, Legs & Underarms, 96% Hair Reduction in 14 Days, Visible in 4 Weeks (Beauty & Personal Care)",
+     "tiktok_shop_url": "https://shop.tiktok.com/us/pdp/1729461081735205745",
+     "tiktok_product_id": "1729461081735205745",
+     "model_numbers": [],
+     "growth_pct": 158.0,
+     "revenue_usd": 36885,
+     "revenue_period": "yday rev",
+     "stats_text": "$214.45 price 13% comm ? creators 172 sold yesterday Kalo page 10",
+     "badges": [
+      "unknown"
+     ],
+     "store_matches": []
+    },
+    {
+     "rank": 8,
+     "name": "【Creator's Pick】GOPUNE Men's Ski Snow Jacket Waterproof Insulated Fleece Outdoor Mountain Hooded Winter Coat Sporty Breathable Outerwear big tall men clothing Size up to5XL #Christmas gift #RED GREEN",
+     "tiktok_shop_url": "https://shop.tiktok.com/us/pdp/1729422304911528542",
+     "tiktok_product_id": "1729422304911528542",
+     "model_numbers": [],
+     "growth_pct": 82.0,
+     "revenue_usd": 36774,
+     "revenue_period": "yday rev",
+     "stats_text": "$37.99 price 10% comm ? creators 968 sold yesterday Kalo page 10",
+     "badges": [
+      "not checked yet"
+     ],
+     "store_matches": []
+    },
+    {
+     "rank": 9,
+     "name": "FunnyPanda 1TB USB 3.0 Portable Flash Drive - USB Thumb Drive with 120mb/s Fast Copy, Foldable Design, Type-C Compatibility, 60g Lightweight, 3.7in Slim Size Fits Small Bags, 128gb on macOS, 116gb on Windows for Computers, Tablets (Work Use),thanksgiving",
+     "tiktok_shop_url": "https://shop.tiktok.com/us/pdp/1730758707399267072",
+     "tiktok_product_id": "1730758707399267072",
+     "model_numbers": [],
+     "growth_pct": 164.0,
+     "revenue_usd": 35998,
+     "revenue_period": "yday rev",
+     "stats_text": "$30.98 price 12% comm ? creators 1,162 sold yesterday Kalo page 10",
+     "badges": [
+      "not checked yet"
+     ],
+     "store_matches": []
+    },
+    {
+     "rank": 10,
+     "name": "[Clinique] Black Honey Deluxe Collection Set | Makeup Set | Volumizing & Lengthening | Nourishing & Dewy | Lip & Face Tint | Lip Gloss | Hydrating | Lightweight | Holiday Bundle | Gifts For Women",
+     "tiktok_shop_url": "https://shop.tiktok.com/us/pdp/1731868609433407841",
+     "tiktok_product_id": "1731868609433407841",
+     "model_numbers": [],
+     "growth_pct": 127.0,
+     "revenue_usd": 35681,
+     "revenue_period": "yday rev",
+     "stats_text": "$85.98 price 20% comm ? creators 415 sold yesterday Kalo page 10",
+     "badges": [
+      "not checked yet"
+     ],
+     "store_matches": []
+    }
+   ]
+  },
   {
    "run_date": "2026-11-20",
    "ran_at": "2026-11-20T14:40:51+00:00",
